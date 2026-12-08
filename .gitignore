@@ -2,5 +2,6 @@
 /drawings!/
 /build/
 /assets/
-/.gitignore/
-/GIT_STUFF.md/
+
+/GIT_STUFF.md
+/.gitignore
