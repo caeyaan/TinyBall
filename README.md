@@ -8,19 +8,31 @@ I'm making this for fun! Don't expect much from this project.
 
 ## Installation
 
-Right now, you may only compile from source:
+Download the Linux or Windows binaries from the [releases page](https://github.com/caeyaan/TinyBall/releases/). Or compile it from source.
+
+If you have raylib installed system wide:
 ```sh
-gcc ./src/main.c -o ./build/TinyBall -lraylib
+gcc src/main.c -o build/TinyBall -Wall -Wextra -Wno-unused-parameter \
+    -lm -lraylib # You might want to change this part
 ```
 
-## Features
+## Keybinds
 
-You get:
-- pen (resizable)
-- bucket
-- color picker
+**General**:
+* `f` fullscreen
+* `S` save (currently to "TRACK.png" by default)
+* `R` reset camera offset and zoom
 
-That should be enough.
+**Drawing**:
+* `+` increment pen size
+* `-` decrement pen size
+* `C` clear screen
+* `w` open color picker
+
+**Tools**:
+* `p` equip pen tool
+* `b`  equip bucket tool
+* `v` equip color picker tool
 
 ## Configuration
 

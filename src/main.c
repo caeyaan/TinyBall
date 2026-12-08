@@ -43,7 +43,7 @@ enum Key {
 
 // pen
 int penSize = 2;
-Pixel penColor = RAYWHITE; // not used yet
+Pixel penColor = RAYWHITE;
 enum State curState = DRAWING;
 enum Tool curTool = PEN;
 
@@ -91,7 +91,7 @@ void DrawPixels(Pixel track[trackSize.x][trackSize.y])
 
 void ClearTrack(Pixel track[trackSize.x][trackSize.y])
 {
-    memset_explicit(track, 0,
+    memset(track, 0,
            (size_t)trackSize.x*trackSize.y* sizeof track[0][0]);
 }
 
@@ -253,6 +253,7 @@ int main(void)
         ResizeDrawnCanvas(GetScreenWidth(), GetScreenHeight());
 
         BeginDrawing();
+
             ClearBackground(BLACK);
             DrawPixels(track);
 
@@ -262,6 +263,7 @@ int main(void)
                     "pick yo color big boi!", &penColor
                 );
             }
+
         EndDrawing();
     }
     CloseWindow();
