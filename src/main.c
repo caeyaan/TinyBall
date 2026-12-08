@@ -1,0 +1,335 @@
+// TinyBall v0.06
+// Last Updated: 2026-12-07
+
+#include <raylib.h>
+#define RAYGUI_IMPLEMENTATION
+#include "../include/raygui.h"
+#include <string.h>
+
+typedef struct {int x; int y;} iVector2;
+typedef struct {int x; int y; int width; int height;} iRectangle;
+typedef Color Pixel; // may be changed easily in the future
+
+#define INITIAL_SCREEN_WIDTH 1200
+#define INITIAL_SCREEN_HEIGHT 800
+
+iVector2 trackSize = (iVector2) {60, 40};
+iRectangle canvas = (iRectangle) {
+    0, 0,
+    INITIAL_SCREEN_WIDTH,
+    INITIAL_SCREEN_HEIGHT
+};
+Vector2 scale = (Vector2) {1.0, 1.0};
+
+enum State {DRAWING, COLOR_PICKER, TOOLS_MENU, MAIN_MENU};
+enum Tool {PEN, LINE, RECTANGLE, BUCKET, PICKER, SELECT, REPLACE};
+enum Key {
+    K_FULLSCREEN = 'f',
+    K_INC = '+',
+    K_DEC = '-',
+    K_CLEAR = 'C',
+    K_COLOR = 'w',
+    K_SAVE = 'S',
+    K_RESET_NAV = 'R',
+
+    K_PEN = 'p',
+    K_LINE = 'o', // TODO
+    K_RECTANGLE = 'r', // TODO
+    K_BUCKET = 'b',
+    K_PICKER = 'v',
+    K_SELECT = 's', // TODO
+    K_REPLACE = 'B', // TODO
+};
+
+// pen
+int penSize = 2;
+Pixel penColor = RAYWHITE; // not used yet
+enum State curState = DRAWING;
+enum Tool curTool = PEN;
+
+// File IO
+char* filename = "TRACK.png"; // TODO: dialog
+
+void ResizeDrawnCanvas(int screenWidth, int screenHeight);
+void ExportTrack(Pixel track[trackSize.x][trackSize.y]);
+void ImportTrack(Pixel track[trackSize.x][trackSize.y]);
+
+
+int GetMouseOnCanvasX(void)
+{
+    return (GetMouseX() - canvas.x) * trackSize.x / canvas.width;
+}
+
+int GetMouseOnCanvasY(void)
+{
+    return (GetMouseY() - canvas.y) * trackSize.y / canvas.height;
+}
+
+
+void DrawPixels(Pixel track[trackSize.x][trackSize.y])
+{
+    for (int x = 0; x < trackSize.x; x++) {
+        for (int y = 0; y < trackSize.y; y++) {
+            // make grid
+            Pixel color = track[x][y];
+            if (!(color.r || color.g || color.b || color.a)) {
+                if ((x + y + 1 ) % 2)
+                     color = GetColor(0x2F2F2FFF);
+                else color = GetColor(0x1F1F1FFF);
+            }
+            // draw
+            DrawRectangle(
+                x * canvas.width / trackSize.x + canvas.x,      //posX
+                y * canvas.height / trackSize.y + canvas.y,     //posY
+                canvas.width / trackSize.x + 1,                 //width
+                canvas.height / trackSize.y + 1,                //height
+                color                                           //color
+            );
+        }
+    }
+}
+
+void ClearTrack(Pixel track[trackSize.x][trackSize.y])
+{
+    memset_explicit(track, 0,
+           (size_t)trackSize.x*trackSize.y* sizeof track[0][0]);
+}
+
+
+void SetPixel(Pixel track[trackSize.x][trackSize.y], Pixel color) {
+    for (int x = 0; x < penSize; x++) {
+        for (int y = 0; y < penSize; y++) {
+            int drawX = GetMouseOnCanvasX() + x;
+            int drawY = GetMouseOnCanvasY() + y;
+            // check boundaries
+            if (drawX >= trackSize.x || drawY >= trackSize.y) continue;
+            if (drawX < 0 || drawY < 0) continue;
+            // set pixel
+            track[drawX][drawY] = color;
+        }
+    }
+}
+
+
+void BucketFill(Pixel track[trackSize.x][trackSize.y])
+{
+    int startX = GetMouseOnCanvasX();
+    int startY = GetMouseOnCanvasY();
+    Pixel originalColor = track[startX][startY];
+
+    if (startX >= trackSize.x || startY >= trackSize.y) return;
+    if (startX < 0 || startY < 0) return;
+
+    iVector2 stack[trackSize.x * trackSize.y];
+    int top = 0;
+    stack[top++] = (iVector2) {startX, startY};
+
+    while (top) {
+        iVector2 cur = stack[--top];
+
+        if (cur.x < 0 || cur.y < 0 || 
+            cur.x >= trackSize.x ||
+            cur.y >= trackSize.y) continue;
+
+        Pixel curColor = track[cur.x][cur.y];
+        if (
+            curColor.r != originalColor.r ||
+            curColor.g != originalColor.g ||
+            curColor.b != originalColor.b ||
+            curColor.a != originalColor.a
+        ) continue;
+
+        track[cur.x][cur.y] = penColor; // set pixel
+
+        if (top + 4 >= trackSize.x * trackSize.y) break;
+        // sort of recurion by pushing other positions to the stack
+        stack[top++] = (iVector2) {cur.x + 1, cur.y};
+        stack[top++] = (iVector2) {cur.x - 1, cur.y};
+        stack[top++] = (iVector2) {cur.x, cur.y + 1};
+        stack[top++] = (iVector2) {cur.x, cur.y - 1};
+    }
+}
+
+
+void GetInputKeyboard(Pixel track[trackSize.x][trackSize.y])
+{
+    switch (GetCharPressed()) {
+        case K_FULLSCREEN: ToggleFullscreen(); break;
+        case K_CLEAR: ClearTrack(track); break;
+        case K_INC: penSize++; break;
+        case K_DEC: penSize--; break;
+        case K_COLOR:
+            if (curState == COLOR_PICKER)
+                curState = DRAWING;
+            else {
+                curState = COLOR_PICKER;
+                // GuiColorPicker() doesn't support empty colors
+                if (!penColor.r && !penColor.g && !penColor.b && !penColor.a)
+                    penColor = RAYWHITE; 
+            }
+            break;
+        case K_SAVE: ExportTrack(track); break;
+        case K_RESET_NAV:
+            canvas.x = 0; canvas.y = 0;
+            scale.x = 1; scale.y = 1;
+            break;
+
+        case K_PEN: curTool = PEN; break;
+        case K_LINE: curTool = LINE; break;
+        case K_RECTANGLE: curTool = RECTANGLE; break;
+        case K_BUCKET: curTool = BUCKET; break;
+        case K_PICKER: curTool = PICKER; break;
+        case K_SELECT: curTool = SELECT; break;
+        case K_REPLACE: curTool = REPLACE; break;
+    }
+    if (!penSize) penSize++;
+}
+
+
+void GetInputMouse(Pixel track[trackSize.x][trackSize.y])
+{
+    if (curState != DRAWING)
+        goto CostantMouseInput; // cry about it
+
+    if (IsMouseButtonDown(MOUSE_BUTTON_RIGHT))
+        SetPixel(track, GetColor(0));
+
+    if (IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
+        switch (curTool) {
+            case PEN: SetPixel(track, penColor); break;
+            case LINE:
+                break;
+            case RECTANGLE:
+                break;
+            case BUCKET: BucketFill(track); break;
+            case PICKER:
+                if (IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
+                    penColor = track[GetMouseOnCanvasX()][GetMouseOnCanvasY()];
+                }
+                break;
+            case SELECT:
+                break;
+            case REPLACE:
+
+                break;
+        }
+    }
+
+    CostantMouseInput:
+    if (IsMouseButtonDown(MOUSE_BUTTON_MIDDLE)) {
+        Vector2 move = GetMouseDelta();
+        canvas.x += move.x;
+        canvas.y += move.y;
+    }
+    /* scale */ {
+        float wheel = GetMouseWheelMove();
+        scale.x += 0.1 * wheel;
+        scale.y += 0.1 * wheel;
+        // center the camera
+        if (scale.x < 0.02) scale = (Vector2) {0.02, 0.02};
+        else {
+            canvas.x -= 50 * wheel;
+            canvas.y -= 50 * wheel;
+        }
+    }
+}
+
+
+int main(void)
+{
+    Pixel track[trackSize.x][trackSize.y];
+    // init
+    SetConfigFlags(FLAG_WINDOW_RESIZABLE);
+    InitWindow(INITIAL_SCREEN_WIDTH, INITIAL_SCREEN_HEIGHT, "TinyBall");
+    ClearTrack(track);
+    // config
+    SetTargetFPS(60);
+    //SetExitKey(KEY_Q); // esc might be better
+    GuiLoadStyle("../assets/style.rgs");
+    while (!WindowShouldClose()) {
+        GetInputKeyboard(track);
+        GetInputMouse(track);
+
+        ResizeDrawnCanvas(GetScreenWidth(), GetScreenHeight());
+
+        BeginDrawing();
+            ClearBackground(BLACK);
+            DrawPixels(track);
+
+            if (curState == COLOR_PICKER) {
+                GuiColorPicker(
+                    (Rectangle) {60, 60, 420, 420,},
+                    "pick yo color big boi!", &penColor
+                );
+            }
+        EndDrawing();
+    }
+    CloseWindow();
+    return 0;
+}
+
+
+void ResizeDrawnCanvas(int screenWidth, int screenHeight)
+{
+    canvas.width = screenWidth;
+    canvas.height = screenHeight;
+
+    // we gotta use proportions down here
+    if (canvas.width/trackSize.x > canvas.height/trackSize.y) {
+        canvas.width = (trackSize.x * canvas.height) / trackSize.y;
+    } else {
+        canvas.height = (trackSize.y * canvas.width) / trackSize.x;
+    }
+
+    // finally, scale
+    canvas.width *= scale.x;
+    canvas.height *= scale.y;
+}
+
+
+// FILE IO
+
+void ExportTrack(Pixel track[trackSize.x][trackSize.y])
+{
+    // apparently, track[x][y] is the wrong order, should have been track[y][x] From The Start
+    // so now we gotta reformat it first:
+    Pixel inverse[trackSize.y][trackSize.x];
+    for (int y = 0; y < trackSize.y; y++) {
+        for (int x = 0; x < trackSize.x; x++) {
+            inverse[y][x] = track[x][y];
+        }
+    }
+    // then export is straightfoward:
+    Image img = {
+        .data = inverse,
+        .width = trackSize.x,
+        .height = trackSize.y,
+        .mipmaps = 1,
+        .format = PIXELFORMAT_UNCOMPRESSED_R8G8B8A8
+    };
+    if (!ExportImage(img, filename))
+        TraceLog(LOG_ERROR, "Could not export drawing");
+}
+
+void ImportTrack(Pixel track[trackSize.x][trackSize.y]) 
+{
+    // TODO: Something like this:
+    /*
+    Pixel inverse[trackSize.y][trackSize.x];
+
+    Image img = {
+        .data = inverse,
+        .width = trackSize.x,
+        .height = trackSize.y,
+        .mipmaps = 1,
+        .format = PIXELFORMAT_UNCOMPRESSED_R8G8B8A8
+    };
+    Image img = LoadImage(filename)
+
+    for (int y = 0; y < trackSize.y; y++) {
+        for (int x = 0; x < trackSize.x; x++) {
+            track[x][y] = inverse[y][x];
+        }
+    }
+    */
+}
