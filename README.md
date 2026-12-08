@@ -2,6 +2,10 @@
 
 A tiny pixel art utility, built with Raylib in C.
 
+#### Disclaimer
+
+I'm making this for fun! Don't expect much from this project.
+
 ## Installation
 
 Right now, you may only compile from source:

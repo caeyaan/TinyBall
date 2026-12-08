@@ -1,5 +1,5 @@
 // TinyBall v0.06
-// Last Updated: 2026-12-07
+// Last Updated: 2026-12-08
 
 #include <raylib.h>
 #define RAYGUI_IMPLEMENTATION

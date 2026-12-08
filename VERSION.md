@@ -1,6 +1,6 @@
-# Version history
+#### Version history
 
-So I can share my progress with the void.
+So I can share my progress with the world.
 
 1. **v0.00** (2026-11-30): From 3d ball game to art engine, somehow.
 2. **v0.01** (2026-12-01): Added simple erasing and clearing.
