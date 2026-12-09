@@ -4,16 +4,16 @@ A tiny pixel art utility, built with Raylib in C.
 
 #### Disclaimer
 
-I'm making this for fun! Don't expect much from this project.
+I'm making this for fun and learning! Don't expect much from this project.
 
 ## Installation
 
-Download the Linux or Windows binaries from the [releases page](https://github.com/caeyaan/TinyBall/releases/). Or compile it from source.
+Download the Linux or Windows binaries from the [releases page](https://github.com/caeyaan/TinyBall/releases/) (x86_64), or compile it from source.
 
-If you have raylib installed system wide:
+If you have raylib installed system wide, on Linux:
 ```sh
 gcc src/main.c -o build/TinyBall -Wall -Wextra -Wno-unused-parameter \
-    -lm -lraylib # You might want to change this part
+    -lm -lraylib
 ```
 
 ## Keybinds
@@ -33,6 +33,9 @@ gcc src/main.c -o build/TinyBall -Wall -Wextra -Wno-unused-parameter \
 * `p` equip pen tool
 * `b`  equip bucket tool
 * `v` equip color picker tool
+
+> [!NOTE]
+> The upper-case letters require shift to be pressed too.
 
 ## Configuration
 
