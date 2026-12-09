@@ -1,12 +1,45 @@
-# Change these depending on where you clones raylib
-RAYLIB_HEADERS = $(HOME)/Desktop/Projects/C/raylib/raylib-src/src
-RAYLIB_LINKER = $(HOME)/Desktop/Projects/C/raylib/raylib-src/src
+# Change these depending on where you cloned raylib
+RAYLIB_LINUX_HEADERS = $(HOME)/Desktop/Projects/C/raylib/raylib-src/src
+RAYLIB_LINUX_LIBS    = $(HOME)/Desktop/Projects/C/raylib/raylib-src/src
+RAYLIB_WIN_HEADERS   = $(HOME)/Desktop/Projects/C/raylib/raylib-win-src/src
+RAYLIB_WIN_LIBS      = $(HOME)/Desktop/Projects/C/raylib/raylib-win-src/src
+
+.PHONY: base base-linux base-windows salute
 
 # I don't know how to make Makefiles.
-./build/TinyBall: ./src/main.c ./include/raygui.h
-	mkdir -p ./build/
-	gcc src/main.c -o build/TinyBall \
-		-I"$(RAYLIB_HEADERS)" -L"$(RAYLIB_LINKER)" \
- 		-Wall -Wextra -Wno-unused-parameter \
+
+# BASE
+
+base: ./build/TinyBall_base
+./build/TinyBall_base: ./src/main.c ./include/raygui.h
+	mkdir -p build
+	gcc src/main.c -o build/TinyBall_base -Wall -Wextra -Wno-unused-parameter \
+		-lm -lraylib
+
+base-linux: ./build/TinyBall_base_linux
+./build/TinyBall_base_linux: ./src/main.c ./include/raygui.h
+	mkdir -p build
+	gcc src/main.c -o build/TinyBall_base_linux \
+		-I"$(RAYLIB_LINUX_HEADERS)" -L"$(RAYLIB_LINUX_LIBS)" \
+		-Wall -Wextra -Wno-unused-parameter \
 		-Wl,-Bstatic -lraylib \
 		-Wl,-Bdynamic -lm -lpthread -ldl -lrt -lX11 -lGL
+
+base-win: ./build/TinyBall_base_win.exe
+./build/TinyBall_base_win.exe: ./src/main.c ./include/raygui.h
+	mkdir -p build
+	x86_64-w64-mingw32-gcc src/main.c -o build/TinyBall_base_winny.exe \
+		-I"$(RAYLIB_WIN_HEADERS)" -L"$(RAYLIB_WIN_LIBS)" \
+		-Wall -Wextra -Wno-unused-parameter \
+		-static -lraylib -lopengl32 -lgdi32 -lwinmm -lm
+
+
+# ADVANCED (future)
+
+# GIF EDITOR (future)
+
+# OTHER
+
+salute:
+	clear
+	true hi :D
