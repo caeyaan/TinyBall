@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/logo.png" alt="TinyBall!">
+  <img src="./assets/logo%20smoll.png" alt="TinyBall!"4000">
 </p>
 
 # TinyBall
