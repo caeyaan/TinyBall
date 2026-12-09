@@ -1,4 +1,6 @@
-![TinyBall!](./assets/logo big.png)
+<p align="center">
+  <img src="./assets/logo%20big.png" alt="TinyBall!" width="100">
+</p>
 # TinyBall
 
 A tiny pixel art utility, built with Raylib in C.
