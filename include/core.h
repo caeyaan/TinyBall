@@ -12,7 +12,7 @@ extern iVector2 trackSize;
 extern iRectangle canvas;
 extern Vector2 scale;
 
-enum State {DRAWING, COLOR_PICKER, TOOLS_MENU, MAIN_MENU};
+enum State {DRAWING, COLOR_PICKER, TOOLS_MENU, CHOOSE_FILENAME, MAIN_MENU};
 enum Tool {PEN, LINE, RECTANGLE, BUCKET, PICKER, SELECT, REPLACE};
 enum Key {
     K_FULLSCREEN = 'f',
@@ -54,7 +54,7 @@ void GetInputKeyboard(Pixel track[trackSize.x][trackSize.y]);
 void GetInputMouse(Pixel track[trackSize.x][trackSize.y]);
 
 // File IO
-extern char* filename;
+extern char filename[256];
 void ExportTrack(Pixel track[trackSize.x][trackSize.y]);
 void ImportTrack(Pixel track[trackSize.x][trackSize.y]);
 

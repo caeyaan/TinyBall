@@ -26,3 +26,4 @@ So I can share my progress with the world.
     - Added camera centering to zoom.
 7. **v0.07** (2026-12-09):
     - Split the project in base, ui and gif editor;
+    - Added saving with filename.

@@ -21,7 +21,7 @@ iRectangle canvas = (iRectangle) {
 };
 Vector2 scale = (Vector2) {1.0, 1.0};
 
-enum State {DRAWING, COLOR_PICKER, TOOLS_MENU, MAIN_MENU};
+enum State {DRAWING, COLOR_PICKER, TOOLS_MENU, CHOOSE_FILENAME, MAIN_MENU};
 enum Tool {PEN, LINE, RECTANGLE, BUCKET, PICKER, SELECT, REPLACE};
 enum Key {
     K_FULLSCREEN = 'f',
@@ -47,13 +47,10 @@ Pixel penColor = RAYWHITE;
 enum State curState = DRAWING;
 enum Tool curTool = PEN;
 
-// File IO
-char* filename = "TRACK.png"; // TODO: dialog
-
-void ResizeDrawnCanvas(int screenWidth, int screenHeight);
+// file IO
+char filename[256];
 void ExportTrack(Pixel track[trackSize.x][trackSize.y]);
 void ImportTrack(Pixel track[trackSize.x][trackSize.y]);
-
 
 int GetMouseOnCanvasX(void)
 {
@@ -265,6 +262,11 @@ void ExportTrack(Pixel track[trackSize.x][trackSize.y])
         for (int x = 0; x < trackSize.x; x++) {
             inverse[y][x] = track[x][y];
         }
+    }
+    // check for filename's not empty
+    if (!filename[0]) {
+        curState = CHOOSE_FILENAME;
+        return;
     }
     // then export is straightfoward:
     Image img = {

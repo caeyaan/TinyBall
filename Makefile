@@ -1,10 +1,12 @@
+.DEFAULT_GOAL = ui
+
 # Change these depending on where you cloned raylib
 RAYLIB_LINUX_HEADERS = $(HOME)/Desktop/Projects/C/raylib/raylib-src/src
 RAYLIB_LINUX_LIBS    = $(HOME)/Desktop/Projects/C/raylib/raylib-src/src
 RAYLIB_WIN_HEADERS   = $(HOME)/Desktop/Projects/C/raylib/raylib-win-src/src
 RAYLIB_WIN_LIBS      = $(HOME)/Desktop/Projects/C/raylib/raylib-win-src/src
 
-.PHONY: base base-linux base-windows salute
+.PHONY: base base-linux base-windows ui ui-linux ui-win salute
 
 # I don't know how to make Makefiles.
 
