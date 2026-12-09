@@ -7,6 +7,11 @@
 
 A tiny pixel art utility, built with Raylib in C.
 
+It comes with multiple "flavours":
+- **TinyBall *base***: a simple pixel art editor, which happens to be the base of the other ones.
+- **TinyBall *ui***: a more advanced pixel art editor with an actual UI.
+- **TinyBall *gif editor***: a gif editor (not started yet).
+
 #### Disclaimer
 
 I'm making this for fun and learning! Don't expect much from this project.
@@ -41,7 +46,3 @@ gcc src/main.c -o build/TinyBall -Wall -Wextra -Wno-unused-parameter \
 
 > [!NOTE]
 > The upper-case letters require shift to be pressed too.
-
-## Configuration
-
-Right now, you can only edit the `Key` enum in `./src/main.c` to configure the keybinds.
