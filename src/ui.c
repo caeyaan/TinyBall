@@ -21,7 +21,7 @@ int main(void)
     // config
     SetTargetFPS(60);
     //SetExitKey(KEY_Q); // esc might be better
-    GuiLoadStyle("assets/style.rgs"); // todo: ~/.config/tinyball/style.rgs
+    GuiLoadStyle("./assets/style.rgs"); // todo: ~/.config/tinyball/style.rgs
     while (!WindowShouldClose()) {
         if (ContinousKeyboardInput)
             GetInputKeyboard(track);
