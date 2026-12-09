@@ -1,4 +1,4 @@
-// TinyBall v0.07
+// TinyBall core v0.07
 // Last Updated: 2026-12-09
 
 #include <raylib.h>
