@@ -1,3 +1,4 @@
+![TinyBall!](./assets/logo big.png)
 # TinyBall
 
 A tiny pixel art utility, built with Raylib in C.
