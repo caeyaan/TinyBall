@@ -11,24 +11,28 @@ RAYLIB_WIN_LIBS      = $(HOME)/Desktop/Projects/C/raylib/raylib-win-src/src
 # BASE
 
 base: ./build/TinyBall_base
-./build/TinyBall_base: ./src/main.c ./include/raygui.h
+./build/TinyBall_base: ./src/core.c ./src/base.c ./include/core.h
 	mkdir -p build
-	gcc src/main.c -o build/TinyBall_base -Wall -Wextra -Wno-unused-parameter \
+	gcc src/base.c src/core.c \
+		-o build/TinyBall_base -Wall -Wextra -Wno-unused-parameter \
 		-lm -lraylib
 
 base-linux: ./build/TinyBall_base_linux
-./build/TinyBall_base_linux: ./src/main.c ./include/raygui.h
+./build/TinyBall_base_linux: ./src/core.c ./src/base.c ./include/core.h
 	mkdir -p build
-	gcc src/main.c -o build/TinyBall_base_linux \
+	gcc src/base.c src/core.c \
+		-o build/TinyBall_base_linux \
 		-I"$(RAYLIB_LINUX_HEADERS)" -L"$(RAYLIB_LINUX_LIBS)" \
 		-Wall -Wextra -Wno-unused-parameter \
 		-Wl,-Bstatic -lraylib \
 		-Wl,-Bdynamic -lm -lpthread -ldl -lrt -lX11 -lGL
 
 base-win: ./build/TinyBall_base_win.exe
-./build/TinyBall_base_win.exe: ./src/main.c ./include/raygui.h
+./build/TinyBall_base_win.exe: ./src/core.c ./src/base.c ./include/core.h
 	mkdir -p build
-	x86_64-w64-mingw32-gcc src/main.c -o build/TinyBall_base_winny.exe \
+	x86_64-w64-mingw32-gcc \
+		src/base.c src/core.c \
+		-o build/TinyBall_base_win.exe \
 		-I"$(RAYLIB_WIN_HEADERS)" -L"$(RAYLIB_WIN_LIBS)" \
 		-Wall -Wextra -Wno-unused-parameter \
 		-static -lraylib -lopengl32 -lgdi32 -lwinmm -lm

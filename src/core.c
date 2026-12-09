@@ -1,5 +1,5 @@
-// TinyBall v0.06
-// Last Updated: 2026-12-08
+// TinyBall v0.07
+// Last Updated: 2026-12-09
 
 #include <raylib.h>
 #define RAYGUI_IMPLEMENTATION
@@ -96,7 +96,8 @@ void ClearTrack(Pixel track[trackSize.x][trackSize.y])
 }
 
 
-void SetPixel(Pixel track[trackSize.x][trackSize.y], Pixel color) {
+void SetPixel(Pixel track[trackSize.x][trackSize.y], Pixel color)
+{
     for (int x = 0; x < penSize; x++) {
         for (int y = 0; y < penSize; y++) {
             int drawX = GetMouseOnCanvasX() + x;
@@ -232,42 +233,6 @@ void GetInputMouse(Pixel track[trackSize.x][trackSize.y])
             canvas.y -= 50 * wheel;
         }
     }
-}
-
-
-int main(void)
-{
-    Pixel track[trackSize.x][trackSize.y];
-    // init
-    SetConfigFlags(FLAG_WINDOW_RESIZABLE);
-    InitWindow(INITIAL_SCREEN_WIDTH, INITIAL_SCREEN_HEIGHT, "TinyBall");
-    ClearTrack(track);
-    // config
-    SetTargetFPS(60);
-    //SetExitKey(KEY_Q); // esc might be better
-    GuiLoadStyle("../assets/style.rgs");
-    while (!WindowShouldClose()) {
-        GetInputKeyboard(track);
-        GetInputMouse(track);
-
-        ResizeDrawnCanvas(GetScreenWidth(), GetScreenHeight());
-
-        BeginDrawing();
-
-            ClearBackground(BLACK);
-            DrawPixels(track);
-
-            if (curState == COLOR_PICKER) {
-                GuiColorPicker(
-                    (Rectangle) {60, 60, 420, 420,},
-                    "pick yo color big boi!", &penColor
-                );
-            }
-
-        EndDrawing();
-    }
-    CloseWindow();
-    return 0;
 }
 
 
