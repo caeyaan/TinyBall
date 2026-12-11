@@ -72,7 +72,7 @@ int main(void)
             }
         }
 
-        DrawTexture(logo, 60, 60, WHITE);
+        DrawTextureEx(logo, (Vector2){60,60}, 0.0, 0.05, WHITE);
 
         EndDrawing();
     }
