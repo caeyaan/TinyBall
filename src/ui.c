@@ -5,11 +5,11 @@
 #include "../include/core.h"
 #include <string.h>
 
-// TODO: bundle textures as C code
-//      https://www.reddit.com/r/raylib/comments/ub09iq/how_to_bundle_assets_with_compiled_executable/
-//
-//      Also C23 has some #embed now:
-//      https://thephd.dev/finally-embed-in-c23
+// raw assets
+static const unsigned char logoRaw[] = {
+    #embed "../assets/logo.png"
+};
+
 
 // Currently it's exactly the same as TinyBall base:
 int main(void)
@@ -20,14 +20,6 @@ int main(void)
     int ContinousKeyboardInput = 1;
     int editMode = 1;
 
-    // assets
-    constexpr unsigned char logoRaw[] = {
-        #embed "../assets/logo smoll.png"
-    };
-    Image bufImage = LoadImageFromMemory(".png", logoRaw, sizeof logoRaw);
-    Texture logo = LoadTextureFromImage(bufImage);
-    UnloadImage(bufImage); // don't use bufImage afterwards!!
-
     // init
     SetConfigFlags(FLAG_WINDOW_RESIZABLE);
     InitWindow(INITIAL_SCREEN_WIDTH, INITIAL_SCREEN_HEIGHT, "TinyBall");
@@ -37,6 +29,11 @@ int main(void)
     SetTargetFPS(60);
     //SetExitKey(KEY_Q); // esc might be better
     GuiLoadStyle("./assets/style.rgs"); // TODO: ~/.config/tinyball/style.rgs
+
+    // assets
+    Image bufImage = LoadImageFromMemory(".png", logoRaw, sizeof logoRaw);
+    Texture2D logo = LoadTextureFromImage(bufImage);
+    UnloadImage(bufImage); // don't use bufImage afterwards!!
 
     // main loop
     while (!WindowShouldClose()) {
@@ -75,7 +72,7 @@ int main(void)
             }
         }
 
-        DrawTexture(logo, 200, 200, WHITE);
+        DrawTexture(logo, 60, 60, WHITE);
 
         EndDrawing();
     }
