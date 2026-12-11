@@ -58,4 +58,4 @@ extern char filename[256];
 void ExportTrack(Pixel track[trackSize.x][trackSize.y]);
 void ImportTrack(Pixel track[trackSize.x][trackSize.y]);
 
-#endif // !CORE
+#endif // !CORE_H

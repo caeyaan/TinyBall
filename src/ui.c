@@ -21,7 +21,12 @@ int main(void)
     int editMode = 1;
 
     // assets
-    //#embed ../assets/textures/
+    constexpr unsigned char logoRaw[] = {
+        #embed "../assets/logo smoll.png"
+    };
+    Image bufImage = LoadImageFromMemory(".png", logoRaw, sizeof logoRaw);
+    Texture logo = LoadTextureFromImage(bufImage);
+    UnloadImage(bufImage); // don't use bufImage afterwards!!
 
     // init
     SetConfigFlags(FLAG_WINDOW_RESIZABLE);
@@ -33,6 +38,7 @@ int main(void)
     //SetExitKey(KEY_Q); // esc might be better
     GuiLoadStyle("./assets/style.rgs"); // TODO: ~/.config/tinyball/style.rgs
 
+    // main loop
     while (!WindowShouldClose()) {
         if (ContinousKeyboardInput)
             GetInputKeyboard(track);
@@ -69,8 +75,12 @@ int main(void)
             }
         }
 
+        DrawTexture(logo, 200, 200, WHITE);
+
         EndDrawing();
     }
     CloseWindow();
+
+    UnloadTexture(logo);
     return 0;
 }
