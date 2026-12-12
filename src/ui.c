@@ -23,6 +23,12 @@ uiTool pen = {
     }, .upRaw = {
         #embed "../assets/textures/pen_up.png"
     }};
+uiTool bucket = {
+    .downRaw = {
+        #embed "../assets/textures/bucket_down.png"
+    }, .upRaw = {
+        #embed "../assets/textures/bucket_up.png"
+    }};
 
 
 // Main entry point
@@ -46,6 +52,7 @@ int main(void)
 
     // assets
     LoadUiToolTexture(&pen);
+    LoadUiToolTexture(&bucket);
 
     // main loop
     while (!WindowShouldClose()) {
@@ -55,42 +62,45 @@ int main(void)
 
         ResizeDrawnCanvas(GetScreenWidth(), GetScreenHeight());
 
-        BeginDrawing();
+        BeginDrawing(); {
+            ClearBackground(BLACK);
+            DrawPixels(track);
 
-        ClearBackground(BLACK);
-        DrawPixels(track);
-
-        if (curState == COLOR_PICKER) {
-            GuiColorPicker(
-                (Rectangle) {60, 60, 420, 420,},
-                "pick yo color big boi!", &penColor
-            );
-        }
-
-        if (curState == CHOOSE_FILENAME) {
-            ContinousKeyboardInput = 0;
-            GuiTextBox((Rectangle){20, 20, 200, 48}, filename, sizeof(filename), editMode);
-
-            if (editMode && IsKeyPressed(KEY_ENTER))
-            {
-                editMode = false;
-                curState = DRAWING;
-                ContinousKeyboardInput = 1;
-
-                if (strlen(filename) + sizeof ".png" <= sizeof filename)
-                    strcat(filename, ".png");
-
-                ExportTrack(track);
+            if (curState == COLOR_PICKER) {
+                GuiColorPicker(
+                    (Rectangle) {60, 60, 420, 420,},
+                    "pick yo color big boi!", &penColor
+                );
             }
-        }
 
-        if (curTool == PEN)
-            DrawTextureEx(pen.down, (Vector2){60,60}, 0.0, 2.56, WHITE);
-        else
-            DrawTextureEx(pen.up, (Vector2){60,60}, 0.0, 2.56, WHITE);
+            if (curState == CHOOSE_FILENAME) {
+                ContinousKeyboardInput = 0;
+                GuiTextBox((Rectangle){20, 20, 200, 48}, filename, sizeof(filename), editMode);
 
+                if (editMode && IsKeyPressed(KEY_ENTER))
+                {
+                    editMode = false;
+                    curState = DRAWING;
+                    ContinousKeyboardInput = 1;
 
-        EndDrawing();
+                    if (strlen(filename) + sizeof ".png" <= sizeof filename)
+                        strcat(filename, ".png");
+
+                    ExportTrack(track);
+                }
+            }
+
+            /* draw tools */ {
+                if (curTool == PEN)
+                    DrawTextureEx(pen.down, (Vector2){40,40}, 0.0, 2.56, WHITE);
+                else
+                    DrawTextureEx(pen.up, (Vector2){40,40}, 0.0, 2.56, WHITE);
+                if (curTool == BUCKET)
+                    DrawTextureEx(bucket.down, (Vector2){140,40}, 0.0, 2.56, WHITE);
+                else
+                    DrawTextureEx(bucket.up, (Vector2){140,40}, 0.0, 2.56, WHITE);
+            }
+        } EndDrawing();
     }
 
     // close
