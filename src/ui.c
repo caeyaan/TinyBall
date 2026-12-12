@@ -5,13 +5,27 @@
 #include "../include/core.h"
 #include <string.h>
 
+#define MAX_TOOL_SZ 4096
+
+typedef struct {
+    unsigned char downRaw[MAX_TOOL_SZ];
+    unsigned char upRaw[MAX_TOOL_SZ];
+    Texture2D down;
+    Texture2D up;
+} uiTool;
+void LoadUiToolTexture(uiTool *src);
+
+
 // raw assets
-static const unsigned char logoRaw[] = {
-    #embed "../assets/logo.png"
-};
+uiTool pen = {
+    .downRaw = {
+        #embed "../assets/textures/pen_down.png"
+    }, .upRaw = {
+        #embed "../assets/textures/pen_up.png"
+    }};
 
 
-// Currently it's exactly the same as TinyBall base:
+// Main entry point
 int main(void)
 {
     trackSize = (iVector2) {60, 40};
@@ -31,9 +45,7 @@ int main(void)
     GuiLoadStyle("./assets/style.rgs");
 
     // assets
-    Image bufImage = LoadImageFromMemory(".png", logoRaw, sizeof logoRaw);
-    Texture2D logo = LoadTextureFromImage(bufImage);
-    UnloadImage(bufImage); // don't use bufImage afterwards!!
+    LoadUiToolTexture(&pen);
 
     // main loop
     while (!WindowShouldClose()) {
@@ -72,14 +84,31 @@ int main(void)
             }
         }
 
-        DrawTextureEx(logo, (Vector2){60,60}, 0.0, 0.05, WHITE);
+        if (curTool == PEN)
+            DrawTextureEx(pen.down, (Vector2){60,60}, 0.0, 2.56, WHITE);
+        else
+            DrawTextureEx(pen.up, (Vector2){60,60}, 0.0, 2.56, WHITE);
+
 
         EndDrawing();
     }
 
     // close
-    UnloadTexture(logo);
+    UnloadTexture(pen.down);
 
     CloseWindow();
     return 0;
 }
+
+
+void LoadUiToolTexture(uiTool *src)
+{
+    Image bufImage = LoadImageFromMemory(".png", src->downRaw, MAX_TOOL_SZ);
+    src->down = LoadTextureFromImage(bufImage);
+    UnloadImage(bufImage);
+
+    bufImage = LoadImageFromMemory(".png", src->upRaw, MAX_TOOL_SZ);
+    src->up = LoadTextureFromImage(bufImage);
+    UnloadImage(bufImage);
+}
+
