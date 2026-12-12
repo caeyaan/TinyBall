@@ -54,7 +54,7 @@ ui: ./build/TinyBall_ui
 ui-linux: ./build/TinyBall_ui_linux
 ./build/TinyBall_ui_linux: ./src/core.c ./src/ui.c ./include/core.h
 	mkdir -p build
-	gcc src/buic src/core.c \
+	gcc src/ui.c src/core.c \
 		-o build/TinyBall_ui_linux \
 		-I"$(RAYLIB_LINUX_HEADERS)" -L"$(RAYLIB_LINUX_LIBS)" \
 		-Wall -Wextra -Wno-unused-parameter \

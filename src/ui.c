@@ -28,7 +28,7 @@ int main(void)
     // config
     SetTargetFPS(60);
     //SetExitKey(KEY_Q); // esc might be better
-    GuiLoadStyle("./assets/style.rgs"); // TODO: ~/.config/tinyball/style.rgs
+    GuiLoadStyle("./assets/style.rgs");
 
     // assets
     Image bufImage = LoadImageFromMemory(".png", logoRaw, sizeof logoRaw);
@@ -76,8 +76,10 @@ int main(void)
 
         EndDrawing();
     }
-    CloseWindow();
 
+    // close
     UnloadTexture(logo);
+
+    CloseWindow();
     return 0;
 }
