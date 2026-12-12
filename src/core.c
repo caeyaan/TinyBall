@@ -1,4 +1,4 @@
-// TinyBall core v0.07
+// TinyBall core v0.08
 // Last Updated: 2026-12-09
 
 #include <raylib.h>
@@ -148,6 +148,24 @@ void BucketFill(Pixel track[trackSize.x][trackSize.y])
     }
 }
 
+void ReplaceColor(Pixel track[trackSize.x][trackSize.y])
+{
+    int startX = GetMouseOnCanvasX();
+    int startY = GetMouseOnCanvasY();
+    Pixel originalColor = track[startX][startY];
+
+    for (int x = 0; x < trackSize.x; x++) {
+        for (int y = 0; y < trackSize.y; y++) {
+            if (
+                track[x][y].r == originalColor.r &&
+                track[x][y].g == originalColor.g &&
+                track[x][y].b == originalColor.b &&
+                track[x][y].a == originalColor.a
+            ) track[x][y] = penColor;
+        }
+    }
+}
+
 
 void GetInputKeyboard(Pixel track[trackSize.x][trackSize.y])
 {
@@ -207,9 +225,7 @@ void GetInputMouse(Pixel track[trackSize.x][trackSize.y])
                 break;
             case SELECT:
                 break;
-            case REPLACE:
-
-                break;
+            case REPLACE: ReplaceColor(track); break;
         }
     }
 
