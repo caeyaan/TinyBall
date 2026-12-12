@@ -19,7 +19,7 @@ int main(void)
     ClearTrack(track);
     // config
     SetTargetFPS(60);
-    //SetExitKey(KEY_Q); // esc might be better
+    SetExitKey(KEY_Q); // esc might be better
     GuiLoadStyle("../assets/style.rgs");
     while (!WindowShouldClose()) {
         if (ContinousKeyboardInput)

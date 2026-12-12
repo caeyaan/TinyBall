@@ -47,7 +47,6 @@ int main(void)
 
     // config
     SetTargetFPS(60);
-    //SetExitKey(KEY_Q); // esc might be better
     GuiLoadStyle("./assets/style.rgs");
 
     // assets
