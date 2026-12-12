@@ -112,12 +112,12 @@ int main(void)
 
 void LoadUiToolTexture(uiTool *src)
 {
-    Image bufImage = LoadImageFromMemory(".png", src->downRaw, MAX_TOOL_SZ);
-    src->down = LoadTextureFromImage(bufImage);
+    Image bufImage = LoadImageFromMemory(".png", src -> downRaw, MAX_TOOL_SZ);
+    src -> down = LoadTextureFromImage(bufImage);
     UnloadImage(bufImage);
 
-    bufImage = LoadImageFromMemory(".png", src->upRaw, MAX_TOOL_SZ);
-    src->up = LoadTextureFromImage(bufImage);
+    bufImage = LoadImageFromMemory(".png", src -> upRaw, MAX_TOOL_SZ);
+    src -> up = LoadTextureFromImage(bufImage);
     UnloadImage(bufImage);
 }
 
