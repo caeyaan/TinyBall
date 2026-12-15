@@ -56,6 +56,6 @@ void GetInputMouse(Pixel track[trackSize.x][trackSize.y]);
 // File IO
 extern char filename[256];
 void ExportTrack(Pixel track[trackSize.x][trackSize.y]);
-void ImportTrack(Pixel track[trackSize.x][trackSize.y]);
+void ImportTrack(Pixel track[trackSize.x][trackSize.y], char* filename);
 
 #endif // !CORE_H

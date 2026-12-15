@@ -1,4 +1,4 @@
-// TinyBall core v0.08
+// TinyBall core v0.09
 // Last Updated: 2026-12-09
 
 #include <raylib.h>
@@ -50,7 +50,7 @@ enum Tool curTool = PEN;
 // file IO
 char filename[256];
 void ExportTrack(Pixel track[trackSize.x][trackSize.y]);
-void ImportTrack(Pixel track[trackSize.x][trackSize.y]);
+void ImportTrack(Pixel track[trackSize.x][trackSize.y], char* filename);
 
 int GetMouseOnCanvasX(void)
 {
@@ -296,25 +296,22 @@ void ExportTrack(Pixel track[trackSize.x][trackSize.y])
         TraceLog(LOG_ERROR, "Could not export drawing");
 }
 
-void ImportTrack(Pixel track[trackSize.x][trackSize.y]) 
+void ImportTrack(Pixel track[trackSize.x][trackSize.y], char* filename)
 {
-    // TODO: Something like this:
-    /*
-    Pixel inverse[trackSize.y][trackSize.x];
+    Image img = LoadImage(filename);
+    if (!img.data || img.width <= 0 || img.height <= 0) return;
 
-    Image img = {
-        .data = inverse,
-        .width = trackSize.x,
-        .height = trackSize.y,
-        .mipmaps = 1,
-        .format = PIXELFORMAT_UNCOMPRESSED_R8G8B8A8
-    };
-    Image img = LoadImage(filename)
+    trackSize.x = img.width;
+    trackSize.y = img.height;
+
+    Pixel inverse[trackSize.x][trackSize.y];
+    memcpy(inverse, img.data, (size_t)trackSize.x * trackSize.y * sizeof(Pixel));
 
     for (int y = 0; y < trackSize.y; y++) {
         for (int x = 0; x < trackSize.x; x++) {
             track[x][y] = inverse[y][x];
         }
     }
-    */
+
+    UnloadImage(img);
 }
