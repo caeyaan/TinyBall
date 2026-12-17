@@ -47,3 +47,21 @@ gcc src/main.c -o build/TinyBall -Wall -Wextra -Wno-unused-parameter \
 
 > [!NOTE]
 > The upper-case letters require shift to be pressed too.
+
+----------
+
+Below are the main features of the 3 TinyBall flavours.
+
+### TinyBall base
+
+TinyBall base has no ui. However, it supports automatic import at start, from "TRACK.png" in current working directory.
+Import is unsafe; i'm still figuring it out, so that's why it's only on base flavour right now.
+
+### TinyBall ui
+
+TinyBall ui has, guess what... a graphical user interface!
+Right now, it only shows whether you're using the pen or the bucket tools.
+
+### TinyBall gif editor
+
+Non-existent.
