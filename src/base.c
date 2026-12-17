@@ -6,6 +6,14 @@
 #include <string.h>
 
 
+void SetDefaultFilename()
+{
+    filename[0] = 'T'; filename[1] = 'R'; filename[2] = 'A';
+    filename[3] = 'C'; filename[4] = 'K'; filename[5] = '.';
+    filename[6] = 'p'; filename[7] = 'n'; filename[8] = 'g';
+}
+
+
 int main(void)
 {
     trackSize = (iVector2) {60, 40};
@@ -23,6 +31,9 @@ int main(void)
     SetTargetFPS(60);
     SetExitKey(KEY_Q); // esc might be better
     GuiLoadStyle("../assets/style.rgs");
+
+    SetDefaultFilename();
+
     while (!WindowShouldClose()) {
         if (ContinousKeyboardInput)
             GetInputKeyboard(track);
