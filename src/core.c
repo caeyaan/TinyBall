@@ -5,6 +5,7 @@
 #define RAYGUI_IMPLEMENTATION
 #include "../include/raygui.h"
 #include <string.h>
+#include <stdio.h>
 
 typedef struct {int x; int y;} iVector2;
 typedef struct {int x; int y; int width; int height;} iRectangle;
@@ -304,12 +305,14 @@ void ImportTrack(Pixel track[trackSize.x][trackSize.y], char* filename)
     trackSize.x = img.width;
     trackSize.y = img.height;
 
-    Pixel inverse[trackSize.x][trackSize.y];
-    memcpy(inverse, img.data, (size_t)trackSize.x * trackSize.y * sizeof(Pixel));
+    Pixel data[trackSize.x * trackSize.y];
+    memcpy(data, img.data, (size_t)(trackSize.x * trackSize.y) * sizeof(Pixel));
 
+    // convert 1d data into 2d
+    int idx = 0;
     for (int y = 0; y < trackSize.y; y++) {
         for (int x = 0; x < trackSize.x; x++) {
-            track[x][y] = inverse[y][x];
+            track[x][y] = data[idx++];
         }
     }
 
