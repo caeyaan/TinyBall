@@ -30,6 +30,15 @@ uiTool bucket = {
         #embed "../assets/textures/bucket_up.png"
     }};
 
+// small text engine
+Font font;
+int TextSize = 48;
+Color TextColor = RAYWHITE;
+
+void PrintText(char* text, Vector2 pos) {
+    DrawTextEx(font, text, pos, TextSize, 0, TextColor);
+}
+
 
 // Main entry point
 int main(void)
@@ -52,6 +61,15 @@ int main(void)
     // assets
     LoadUiToolTexture(&pen);
     LoadUiToolTexture(&bucket);
+
+    // Load font
+    {
+        unsigned char ttfFontData[] = {
+            #embed "../assets/GB font 2.1.ttf"
+        };
+        font = LoadFontFromMemory(".ttf", ttfFontData, sizeof(ttfFontData), 32, nullptr, 250);
+        TextColor = GetColor(0x8caaeeFF);
+    }
 
     // main loop
     while (!WindowShouldClose()) {
@@ -99,11 +117,18 @@ int main(void)
                 else
                     DrawTextureEx(bucket.up, (Vector2){140,40}, 0.0, 2.56, WHITE);
             }
+ 
+            // the font is all caps only XD
+            PrintText("WELCOME TO TINYBALL UI!", (Vector2){324, 40});
+
         } EndDrawing();
     }
 
     // close
     UnloadTexture(pen.down);
+    UnloadTexture(pen.up);
+    UnloadTexture(bucket.down);
+    UnloadTexture(bucket.up);
 
     CloseWindow();
     return 0;
