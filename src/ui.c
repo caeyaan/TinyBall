@@ -62,6 +62,14 @@ int main(void)
     LoadUiToolTexture(&pen);
     LoadUiToolTexture(&bucket);
 
+    // icon
+    Image icon; {
+        unsigned char iconRaw[] = {
+            #embed "../assets/logo smoll.png"
+        };
+        icon = LoadImageFromMemory(".png", iconRaw, MAX_TOOL_SZ);
+    } SetWindowIcon(icon);
+
     // Load font
     {
         unsigned char ttfFontData[] = {
@@ -72,14 +80,16 @@ int main(void)
     }
 
     // main loop
-    while (!WindowShouldClose()) {
+    while (!WindowShouldClose())
+    {
         if (ContinousKeyboardInput)
             GetInputKeyboard(track);
         GetInputMouse(track);
 
         ResizeDrawnCanvas(GetScreenWidth(), GetScreenHeight());
 
-        BeginDrawing(); {
+        BeginDrawing();
+        {
             ClearBackground(BLACK);
             DrawPixels(track);
 
@@ -120,8 +130,9 @@ int main(void)
  
             // the font is all caps only XD
             PrintText("WELCOME TO TINYBALL UI!", (Vector2){324, 40});
-
-        } EndDrawing();
+            PrintText(":D", GetMousePosition());
+        }
+        EndDrawing();
     }
 
     // close
@@ -129,6 +140,8 @@ int main(void)
     UnloadTexture(pen.up);
     UnloadTexture(bucket.down);
     UnloadTexture(bucket.up);
+    
+    UnloadImage(icon);
 
     CloseWindow();
     return 0;
