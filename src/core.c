@@ -299,6 +299,8 @@ void ExportTrack(Pixel track[trackSize.x][trackSize.y])
 
 void ImportTrack(Pixel track[trackSize.x][trackSize.y], char* filename)
 {
+    // FIXME: MAKE SAFE
+
     Image img = LoadImage(filename);
     if (!img.data || img.width <= 0 || img.height <= 0) return;
 
