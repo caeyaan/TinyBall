@@ -1,4 +1,4 @@
-// TinyBall core v0.09
+// TinyBall core v0.10
 // Last Updated: 2026-12-09
 
 #include <raylib.h>
@@ -180,6 +180,33 @@ void DrawLineThroughSelection(Pixel track[trackSize.x][trackSize.y])
 }
 
 
+void DrawRectangleThroughSelection(Pixel track[trackSize.x][trackSize.y])
+{
+    int dx = selectionEndPos.x - selectionStartPos.x;
+    int dy = selectionEndPos.y - selectionStartPos.y;
+
+    for (int x = 0; x < dx; x++) {
+        for (int y = 0; y < dy; y++) {
+            // i iterated the following line 20 times and it works now >:]
+            if ( (x && x != dx-1)&& (y && y != dy-1) ) continue;
+
+            for (int px = 0; px < penSize; px++) {
+                for (int py = 0; py < penSize; py++) {
+                    int drawX = selectionStartPos.x + x + px;
+                    int drawY = selectionStartPos.y + y + py;
+                    // check boundaries
+                    if (drawX >= trackSize.x || drawY >= trackSize.y) continue;
+                    if (drawX < 0 || drawY < 0) continue;
+                    // set pixel
+                    track[drawX][drawY] = penColor;
+                }
+            }
+        }
+    }
+}
+
+
+
 void GetInputKeyboard(Pixel track[trackSize.x][trackSize.y])
 {
     switch (GetCharPressed()) {
@@ -208,7 +235,10 @@ void GetInputKeyboard(Pixel track[trackSize.x][trackSize.y])
             curTool = LINE;
             selection = SELECTION_START;
             break;
-        case K_RECTANGLE: curTool = RECTANGLE; break;
+        case K_RECTANGLE:
+            curTool = RECTANGLE;
+            selection = SELECTION_START;
+            break;
         case K_BUCKET: curTool = BUCKET; break;
         case K_PICKER: curTool = PICKER; break;
         case K_SELECT: curTool = SELECT; break;
@@ -230,6 +260,7 @@ void GetInputMouse(Pixel track[trackSize.x][trackSize.y])
         switch (curTool) {
             case PEN: SetPixel(track, penColor); break;
             case LINE:
+            case RECTANGLE:
                 if (selection == SELECTION_ENDED)
                     selection = SELECTION_START;
                 if (selection == SELECTION_START) {
@@ -246,8 +277,6 @@ void GetInputMouse(Pixel track[trackSize.x][trackSize.y])
                         GetMouseOnCanvasY()
                     };
                 }
-                break;
-            case RECTANGLE:
                 break;
             case BUCKET: BucketFill(track); break;
             case PICKER:
@@ -267,6 +296,11 @@ void GetInputMouse(Pixel track[trackSize.x][trackSize.y])
                     selection = SELECTION_ENDED;
                 }
                 break;
+            case RECTANGLE:
+                if (selection == SELECTING) {
+                    DrawRectangleThroughSelection(track);
+                    selection = SELECTION_ENDED;
+                }
         }
     }
 

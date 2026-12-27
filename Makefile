@@ -20,7 +20,7 @@ base: ./build/TinyBall_base
 	mkdir -p build
 	gcc src/base.c src/core.c \
 		-o build/TinyBall_base \
-		-Wall -Wextra -Wno-unused-parameter \
+		-Wall -Wextra -Wno-unused-parameter -Wno-switch \
 		-lm -lraylib
 
 base-linux: ./build/TinyBall_base_linux
@@ -29,7 +29,7 @@ base-linux: ./build/TinyBall_base_linux
 	gcc src/base.c src/core.c \
 		-o build/TinyBall_base_linux \
 		-I"$(RAYLIB_LINUX_HEADERS)" -L"$(RAYLIB_LINUX_LIBS)" \
-		-Wall -Wextra -Wno-unused-parameter \
+		-Wall -Wextra -Wno-unused-parameter -Wno-switch \
 		-Wl,-Bstatic -lraylib \
 		-Wl,-Bdynamic -lm -lpthread -ldl -lrt -lX11 -lGL
 
@@ -40,7 +40,7 @@ base-win: ./build/TinyBall_base_win.exe
 		src/base.c src/core.c \
 		-o build/TinyBall_base_win.exe \
 		-I"$(RAYLIB_WIN_HEADERS)" -L"$(RAYLIB_WIN_LIBS)" \
-		-Wall -Wextra -Wno-unused-parameter \
+		-Wall -Wextra -Wno-unused-parameter -Wno-switch \
 		-static -lraylib -lopengl32 -lgdi32 -lwinmm -lm
 
 
@@ -51,7 +51,7 @@ ui: ./build/TinyBall_ui
 	mkdir -p build
 	gcc src/ui.c src/core.c \
 		-o build/TinyBall_ui \
-		-Wall -Wextra -Wno-unused-parameter \
+		-Wall -Wextra -Wno-unused-parameter -Wno-switch \
 		-lm -lraylib
 
 ui-linux: ./build/TinyBall_ui_linux
@@ -60,7 +60,7 @@ ui-linux: ./build/TinyBall_ui_linux
 	gcc src/ui.c src/core.c \
 		-o build/TinyBall_ui_linux \
 		-I"$(RAYLIB_LINUX_HEADERS)" -L"$(RAYLIB_LINUX_LIBS)" \
-		-Wall -Wextra -Wno-unused-parameter \
+		-Wall -Wextra -Wno-unused-parameter -Wno-switch \
 		-Wl,-Bstatic -lraylib \
 		-Wl,-Bdynamic -lm -lpthread -ldl -lrt -lX11 -lGL
 
@@ -71,7 +71,7 @@ ui-win: ./build/TinyBall_ui_win.exe
 		src/ui.c src/core.c \
 		-o build/TinyBall_ui_win.exe \
 		-I"$(RAYLIB_WIN_HEADERS)" -L"$(RAYLIB_WIN_LIBS)" \
-		-Wall -Wextra -Wno-unused-parameter \
+		-Wall -Wextra -Wno-unused-parameter -Wno-switch \
 		-static -lraylib -lopengl32 -lgdi32 -lwinmm -lm
 
 
