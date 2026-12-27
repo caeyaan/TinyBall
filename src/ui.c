@@ -51,13 +51,14 @@ void DrawCanvasWithPreview(Pixel track[trackSize.x][trackSize.y])
         }
     }
 
-    SetPixel(previewedTrack, penColor);
     if (selection == SELECTING) {
         switch (curTool) {
             case LINE: DrawLineThroughSelection(previewedTrack); break;
-            case RECTANGLE: break;
+            case RECTANGLE: DrawRectangleThroughSelection(previewedTrack); break;
             case SELECT: break;
         }
+    } else {
+        SetPixel(previewedTrack, penColor);
     }
 
     DrawPixels(previewedTrack); // :O

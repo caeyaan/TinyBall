@@ -1,4 +1,4 @@
-// TinyBall core v0.10
+// TinyBall core v0.11
 // Last Updated: 2026-12-09
 
 #include <raylib.h>
@@ -151,14 +151,14 @@ void ReplaceColor(Pixel track[trackSize.x][trackSize.y])
 }
 
 
-int absValue(int n) { return ((n > 0) ? n : (n * (-1))); }
+int _abs(int n) { return ((n > 0) ? n : (n * (-1))); }
 
 void DrawLineThroughSelection(Pixel track[trackSize.x][trackSize.y])
 {
     int dx = selectionEndPos.x - selectionStartPos.x;
     int dy = selectionEndPos.y - selectionStartPos.y;
 
-    int len = absValue(dx) > absValue(dy) ? absValue(dx) : absValue(dy);
+    int len = _abs(dx) > _abs(dy) ? _abs(dx) : _abs(dy);
     if (!len) len++; // make sure points are drawn too
 
     for (int i = 0; i < len; i++) {
@@ -188,6 +188,7 @@ void DrawRectangleThroughSelection(Pixel track[trackSize.x][trackSize.y])
     for (int x = 0; x < dx; x++) {
         for (int y = 0; y < dy; y++) {
             // i iterated the following line 20 times and it works now >:]
+            // TODO: make it work with negative rectangles too
             if ( (x && x != dx-1)&& (y && y != dy-1) ) continue;
 
             for (int px = 0; px < penSize; px++) {
