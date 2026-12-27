@@ -35,7 +35,7 @@ enum Key {
     K_RESET_NAV = 'R',
 
     K_PEN = 'p',
-    K_LINE = 'l', // TODO
+    K_LINE = 'l',
     K_RECTANGLE = 'r', // TODO
     K_BUCKET = 'b',
     K_PICKER = 'v',
@@ -69,29 +69,6 @@ int GetMouseOnCanvasY(void)
     return (GetMouseY() - canvas.y) * trackSize.y / canvas.height;
 }
 
-
-void DrawPixels(Pixel track[trackSize.x][trackSize.y])
-{
-    for (int x = 0; x < trackSize.x; x++) {
-        for (int y = 0; y < trackSize.y; y++) {
-            // make grid
-            Pixel color = track[x][y];
-            if (!(color.r || color.g || color.b || color.a)) {
-                if ((x + y + 1 ) % 2)
-                     color = GetColor(0x2F2F2FFF);
-                else color = GetColor(0x1F1F1FFF);
-            }
-            // draw
-            DrawRectangle(
-                x * canvas.width / trackSize.x + canvas.x,      //posX
-                y * canvas.height / trackSize.y + canvas.y,     //posY
-                canvas.width / trackSize.x + 1,                 //width
-                canvas.height / trackSize.y + 1,                //height
-                color                                           //color
-            );
-        }
-    }
-}
 
 void ClearTrack(Pixel track[trackSize.x][trackSize.y])
 {
@@ -261,7 +238,14 @@ void GetInputMouse(Pixel track[trackSize.x][trackSize.y])
                         GetMouseOnCanvasY()
                     };
                 }
+
                 selection = SELECTING;
+                if (selection == SELECTING) {
+                    selectionEndPos = (iVector2) {
+                        GetMouseOnCanvasX(),
+                        GetMouseOnCanvasY()
+                    };
+                }
                 break;
             case RECTANGLE:
                 break;
@@ -279,10 +263,6 @@ void GetInputMouse(Pixel track[trackSize.x][trackSize.y])
         switch (curTool) {
             case LINE:
                 if (selection == SELECTING) {
-                    selectionEndPos = (iVector2) {
-                        GetMouseOnCanvasX(),
-                        GetMouseOnCanvasY()
-                    };
                     DrawLineThroughSelection(track);
                     selection = SELECTION_ENDED;
                 }
@@ -305,6 +285,33 @@ void GetInputMouse(Pixel track[trackSize.x][trackSize.y])
         else {
             canvas.x -= 50 * wheel;
             canvas.y -= 50 * wheel;
+        }
+    }
+}
+
+
+
+// ACTUAL DRAWING
+
+void DrawPixels(Pixel track[trackSize.x][trackSize.y])
+{
+    for (int x = 0; x < trackSize.x; x++) {
+        for (int y = 0; y < trackSize.y; y++) {
+            // make grid
+            Pixel color = track[x][y];
+            if (!(color.r || color.g || color.b || color.a)) {
+                if ((x + y + 1 ) % 2)
+                     color = GetColor(0x2F2F2FFF);
+                else color = GetColor(0x1F1F1FFF);
+            }
+            // draw
+            DrawRectangle(
+                x * canvas.width / trackSize.x + canvas.x,      //posX
+                y * canvas.height / trackSize.y + canvas.y,     //posY
+                canvas.width / trackSize.x + 1,                 //width
+                canvas.height / trackSize.y + 1,                //height
+                color                                           //color
+            );
         }
     }
 }

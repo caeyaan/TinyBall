@@ -61,7 +61,9 @@ Import is unsafe; i'm still figuring it out, so that's why it's only on base fla
 ### TinyBall ui
 
 TinyBall ui has, guess what... a graphical user interface!
-Right now, it only shows whether you're using the pen or the bucket tools.
+Right now it:
+* shows whether you're using the pen or the bucket tools
+* shows a nice tool preview
 
 ### TinyBall gif editor
 

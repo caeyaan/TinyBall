@@ -35,9 +35,34 @@ Font font;
 int TextSize = 48;
 Color TextColor = RAYWHITE;
 
-void PrintText(char* text, Vector2 pos) {
+void PrintText(char* text, Vector2 pos)
+{
     DrawTextEx(font, text, pos, TextSize, 0, TextColor);
 }
+
+
+void DrawCanvasWithPreview(Pixel track[trackSize.x][trackSize.y])
+{
+    Pixel previewedTrack[trackSize.x][trackSize.y];
+
+    for (int x = 0; x < trackSize.x; x++) {
+        for (int y = 0; y < trackSize.y; y++) {
+            previewedTrack[x][y] /* »»» */ = track[x][y]; // ← ._.
+        }
+    }
+
+    SetPixel(previewedTrack, penColor);
+    if (selection == SELECTING) {
+        switch (curTool) {
+            case LINE: DrawLineThroughSelection(previewedTrack); break;
+            case RECTANGLE: break;
+            case SELECT: break;
+        }
+    }
+
+    DrawPixels(previewedTrack); // :O
+}
+
 
 
 // Main entry point
@@ -91,7 +116,7 @@ int main(void)
         BeginDrawing();
         {
             ClearBackground(BLACK);
-            DrawPixels(track);
+            DrawCanvasWithPreview(track);
 
             if (curState == COLOR_PICKER) {
                 GuiColorPicker(
@@ -130,7 +155,7 @@ int main(void)
  
             // the font is all caps only XD
             PrintText("WELCOME TO TINYBALL UI!", (Vector2){324, 40});
-            PrintText(":D", GetMousePosition());
+            //PrintText(":D", GetMousePosition());
         }
         EndDrawing();
     }

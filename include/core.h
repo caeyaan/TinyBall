@@ -24,19 +24,21 @@ enum Key {
     K_RESET_NAV = 'R',
 
     K_PEN = 'p',
-    K_LINE = 'o', // TODO
+    K_LINE = 'l',
     K_RECTANGLE = 'r', // TODO
     K_BUCKET = 'b',
     K_PICKER = 'v',
     K_SELECT = 's', // TODO
-    K_REPLACE = 'B', // TODO
+    K_REPLACE = 'B',
 };
+enum Selection {NOT_SELECTING, SELECTION_START, SELECTING, SELECTION_ENDED};
 
 // pen
 extern int penSize;
 extern Pixel penColor;
 extern enum State curState;
 extern enum Tool curTool;
+extern enum Selection selection;
 
 int GetMouseOnCanvasX(void);
 int GetMouseOnCanvasY(void);
@@ -48,6 +50,7 @@ void ResizeDrawnCanvas(int screenWidth, int screenHeight);
 // track
 void ClearTrack(Pixel track[trackSize.x][trackSize.y]);
 void SetPixel(Pixel track[trackSize.x][trackSize.y], Pixel color);
+void DrawLineThroughSelection(Pixel track[trackSize.x][trackSize.y]);
 
 // input
 void GetInputKeyboard(Pixel track[trackSize.x][trackSize.y]);
