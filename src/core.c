@@ -6,6 +6,7 @@
 #include "../include/raygui.h"
 #include <string.h>
 #include <stdio.h>
+#include <math.h>
 
 typedef struct {int x; int y;} iVector2;
 typedef struct {int x; int y; int width; int height;} iRectangle;
@@ -34,19 +35,24 @@ enum Key {
     K_RESET_NAV = 'R',
 
     K_PEN = 'p',
-    K_LINE = 'o', // TODO
+    K_LINE = 'l', // TODO
     K_RECTANGLE = 'r', // TODO
     K_BUCKET = 'b',
     K_PICKER = 'v',
     K_SELECT = 's', // TODO
-    K_REPLACE = 'B', // TODO
+    K_REPLACE = 'B',
 };
+enum Selection {NOT_SELECTING, SELECTION_START, SELECTING, SELECTION_ENDED};
 
 // pen
 int penSize = 2;
 Pixel penColor = RAYWHITE;
 enum State curState = DRAWING;
 enum Tool curTool = PEN;
+
+int selection = NOT_SELECTING;
+iVector2 selectionStartPos;
+iVector2 selectionEndPos;
 
 // file IO
 char filename[256];
@@ -168,6 +174,35 @@ void ReplaceColor(Pixel track[trackSize.x][trackSize.y])
 }
 
 
+int absValue(int n) { return ((n > 0) ? n : (n * (-1))); }
+
+void DrawLineThroughSelection(Pixel track[trackSize.x][trackSize.y])
+{
+    int dx = selectionEndPos.x - selectionStartPos.x;
+    int dy = selectionEndPos.y - selectionStartPos.y;
+
+    int len = absValue(dx) > absValue(dy) ? absValue(dx) : absValue(dy);
+    if (!len) len++; // make sure points are drawn too
+
+    for (int i = 0; i < len; i++) {
+        int x = selectionStartPos.x + (int) lroundf( (float) dx * i / len);
+        int y = selectionStartPos.y + (int) lroundf( (float) dy * i / len);
+
+        for (int px = 0; px < penSize; px++) {
+            for (int py = 0; py < penSize; py++) {
+                int drawX = x + px;
+                int drawY = y + py;
+                // check boundaries
+                if (drawX >= trackSize.x || drawY >= trackSize.y) continue;
+                if (drawX < 0 || drawY < 0) continue;
+                // set pixel
+                track[drawX][drawY] = penColor;
+            }
+        }
+    }
+}
+
+
 void GetInputKeyboard(Pixel track[trackSize.x][trackSize.y])
 {
     switch (GetCharPressed()) {
@@ -192,7 +227,10 @@ void GetInputKeyboard(Pixel track[trackSize.x][trackSize.y])
             break;
 
         case K_PEN: curTool = PEN; break;
-        case K_LINE: curTool = LINE; break;
+        case K_LINE:
+            curTool = LINE;
+            selection = SELECTION_START;
+            break;
         case K_RECTANGLE: curTool = RECTANGLE; break;
         case K_BUCKET: curTool = BUCKET; break;
         case K_PICKER: curTool = PICKER; break;
@@ -215,6 +253,15 @@ void GetInputMouse(Pixel track[trackSize.x][trackSize.y])
         switch (curTool) {
             case PEN: SetPixel(track, penColor); break;
             case LINE:
+                if (selection == SELECTION_ENDED)
+                    selection = SELECTION_START;
+                if (selection == SELECTION_START) {
+                    selectionStartPos = (iVector2) {
+                        GetMouseOnCanvasX(),
+                        GetMouseOnCanvasY()
+                    };
+                }
+                selection = SELECTING;
                 break;
             case RECTANGLE:
                 break;
@@ -227,6 +274,19 @@ void GetInputMouse(Pixel track[trackSize.x][trackSize.y])
             case SELECT:
                 break;
             case REPLACE: ReplaceColor(track); break;
+        }
+    } else {
+        switch (curTool) {
+            case LINE:
+                if (selection == SELECTING) {
+                    selectionEndPos = (iVector2) {
+                        GetMouseOnCanvasX(),
+                        GetMouseOnCanvasY()
+                    };
+                    DrawLineThroughSelection(track);
+                    selection = SELECTION_ENDED;
+                }
+                break;
         }
     }
 

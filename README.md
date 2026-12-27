@@ -40,10 +40,11 @@ gcc src/main.c -o build/TinyBall -Wall -Wextra -Wno-unused-parameter \
 * `w` open color picker
 
 **Tools**:
-* `p` equip pen tool
-* `b`  equip bucket tool
-* `v` equip color picker tool
+* `p` pen tool
+* `b` bucket tool
+* `v` color picker tool
 * `B` replace a color with another (in the whole canvas)
+* `l` line tool
 
 > [!NOTE]
 > The upper-case letters require shift to be pressed too.
