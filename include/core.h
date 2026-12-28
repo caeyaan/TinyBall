@@ -30,6 +30,8 @@ enum Key {
     K_PICKER = 'v',
     K_SELECT = 's', // TODO
     K_REPLACE = 'B',
+
+    K_NAVIGATE = 'h',
 };
 enum Selection {NOT_SELECTING, SELECTION_START, SELECTING, SELECTION_ENDED};
 

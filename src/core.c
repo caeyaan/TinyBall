@@ -1,4 +1,4 @@
-// TinyBall core v0.11
+// TinyBall core v0.12
 // Last Updated: 2026-12-09
 
 #include <raylib.h>
@@ -42,7 +42,7 @@ enum Key {
     K_SELECT = 's', // TODO
     K_REPLACE = 'B',
 
-    K_NAVIGATE = 'e',
+    K_NAVIGATE = 'h',
 };
 enum Selection {NOT_SELECTING, SELECTION_START, SELECTING, SELECTION_ENDED};
 
@@ -262,7 +262,7 @@ void GetInputMouse(Pixel track[trackSize.x][trackSize.y])
         goto CostantMouseInput; // cry about it
 
     if (IsMouseButtonDown(MOUSE_BUTTON_RIGHT))
-        SetPixel(track, GetColor(0));
+        if (curTool != NAVIGATE) SetPixel(track, GetColor(0));
 
     if (IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
         switch (curTool) {

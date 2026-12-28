@@ -47,7 +47,7 @@ gcc src/main.c -o build/TinyBall -Wall -Wextra -Wno-unused-parameter \
 * `l` line tool
 * `r` rectangle tool
 
-There's also an *hand* pseudo-tool, which you can use with `e`. It also hides ui in TinyBall ui.
+There's also an *hand pseudo-tool*, which you can use with `h`. It also hides ui in TinyBall ui.
 
 > [!NOTE]
 > The upper-case letters require shift to be pressed too.
