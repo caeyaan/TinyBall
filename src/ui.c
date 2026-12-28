@@ -6,6 +6,7 @@
 #include <string.h>
 
 #define MAX_TOOL_SZ 4096
+int uiY;
 
 typedef struct {
     unsigned char downRaw[MAX_TOOL_SZ];
@@ -51,15 +52,13 @@ void DrawCanvasWithPreview(Pixel track[trackSize.x][trackSize.y])
         }
     }
 
-    if (selection == SELECTING) {
         switch (curTool) {
-            case LINE: DrawLineThroughSelection(previewedTrack); break;
-            case RECTANGLE: DrawRectangleThroughSelection(previewedTrack); break;
+            case PEN:       SetPixel(previewedTrack, penColor);             break;
+            case LINE:      DrawLineThroughSelection(previewedTrack);       break;
+            case RECTANGLE: DrawRectangleThroughSelection(previewedTrack);  break;
+            case REPLACE:   ReplaceColor(previewedTrack);                   break;
             case SELECT: break;
         }
-    } else {
-        SetPixel(previewedTrack, penColor);
-    }
 
     DrawPixels(previewedTrack); // :O
 }
@@ -83,6 +82,7 @@ int main(void)
     // config
     SetTargetFPS(60);
     GuiLoadStyle("./assets/style.rgs");
+    SetExitKey(KEY_NULL);
 
     // assets
     LoadUiToolTexture(&pen);
@@ -143,20 +143,51 @@ int main(void)
                 }
             }
 
-            /* draw tools */ {
+
+            /* draw ui */ {
+            // NOTE: increase x by `80 + 10` for each tool texture
+                int toolStartX = 40;
+                uiY = GetScreenHeight() - 80 - toolStartX;
+                int toolGap = 10;
+                int toolX = toolStartX;
+
                 if (curTool == PEN)
-                    DrawTextureEx(pen.down, (Vector2){40,40}, 0.0, 2.56, WHITE);
+                    DrawTextureEx(pen.down, (Vector2){toolX,uiY}, 0.0, 5, WHITE);
                 else
-                    DrawTextureEx(pen.up, (Vector2){40,40}, 0.0, 2.56, WHITE);
+                    DrawTextureEx(pen.up, (Vector2){toolX,uiY}, 0.0, 5, WHITE);
+                toolX += 80 + toolGap;
                 if (curTool == BUCKET)
-                    DrawTextureEx(bucket.down, (Vector2){140,40}, 0.0, 2.56, WHITE);
+                    DrawTextureEx(bucket.down, (Vector2){toolX, uiY}, 0.0, 5, WHITE);
                 else
-                    DrawTextureEx(bucket.up, (Vector2){140,40}, 0.0, 2.56, WHITE);
+                    DrawTextureEx(bucket.up, (Vector2){toolX, uiY}, 0.0, 5, WHITE);
+                toolX += 80 + toolGap;
+
+                if (curState == COLOR_PICKER)
+                    ; // TODO:
+                else
+                    ; // TODO:
+                toolX += 80 + toolGap;
+                if (curTool == LINE)
+                    ; // TODO:
+                else
+                    ; // TODO:
+                toolX += 80 + toolGap;
+                if (curTool == RECTANGLE)
+                    ; // TODO:
+                else
+                    ; // TODO:
+                toolX += 80 + toolGap;
+
+                if (curTool == REPLACE)
+                    ; // TODO:
+                else
+                    ; // TODO:
+                toolX += 80 + toolGap;
+
+                
             }
- 
-            // the font is all caps only XD
-            PrintText("WELCOME TO TINYBALL UI!", (Vector2){324, 40});
-            //PrintText(":D", GetMousePosition());
+
+            //PrintText("WELCOME TO TINYBALL UI!", (Vector2){324, uiY + 90});
         }
         EndDrawing();
     }

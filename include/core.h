@@ -52,6 +52,7 @@ void ClearTrack(Pixel track[trackSize.x][trackSize.y]);
 void SetPixel(Pixel track[trackSize.x][trackSize.y], Pixel color);
 void DrawLineThroughSelection(Pixel track[trackSize.x][trackSize.y]);
 void DrawRectangleThroughSelection(Pixel track[trackSize.x][trackSize.y]);
+void ReplaceColor(Pixel track[trackSize.x][trackSize.y]);
 
 // input
 void GetInputKeyboard(Pixel track[trackSize.x][trackSize.y]);

@@ -24,7 +24,7 @@ iRectangle canvas = (iRectangle) {
 Vector2 scale = (Vector2) {1.0, 1.0};
 
 enum State {DRAWING, COLOR_PICKER, TOOLS_MENU, CHOOSE_FILENAME, MAIN_MENU};
-enum Tool {PEN, LINE, RECTANGLE, BUCKET, PICKER, SELECT, REPLACE};
+enum Tool {PEN, LINE, RECTANGLE, BUCKET, PICKER, SELECT, REPLACE, NAVIGATE};
 enum Key {
     K_FULLSCREEN = 'f',
     K_INC = '+',
@@ -41,6 +41,8 @@ enum Key {
     K_PICKER = 'v',
     K_SELECT = 's', // TODO
     K_REPLACE = 'B',
+
+    K_NAVIGATE = 'e',
 };
 enum Selection {NOT_SELECTING, SELECTION_START, SELECTING, SELECTION_ENDED};
 
@@ -244,6 +246,11 @@ void GetInputKeyboard(Pixel track[trackSize.x][trackSize.y])
         case K_PICKER: curTool = PICKER; break;
         case K_SELECT: curTool = SELECT; break;
         case K_REPLACE: curTool = REPLACE; break;
+
+        case K_NAVIGATE:
+            if (curTool == NAVIGATE) curTool = PEN;
+            else curTool = NAVIGATE;
+            break;
     }
     if (!penSize) penSize++;
 }
@@ -288,6 +295,12 @@ void GetInputMouse(Pixel track[trackSize.x][trackSize.y])
             case SELECT:
                 break;
             case REPLACE: ReplaceColor(track); break;
+
+            case NAVIGATE: {
+                Vector2 move = GetMouseDelta();
+                canvas.x += move.x;
+                canvas.y += move.y;
+                } break;
         }
     } else {
         switch (curTool) {
@@ -306,6 +319,7 @@ void GetInputMouse(Pixel track[trackSize.x][trackSize.y])
     }
 
     CostantMouseInput:
+
     if (IsMouseButtonDown(MOUSE_BUTTON_MIDDLE)) {
         Vector2 move = GetMouseDelta();
         canvas.x += move.x;
