@@ -30,6 +30,12 @@ uiTool bucket = {
     }, .upRaw = {
         #embed "../assets/textures/bucket_up.png"
     }};
+uiTool picker = {
+    .downRaw = {
+        #embed "../assets/textures/picker_down.png"
+    }, .upRaw = {
+        #embed "../assets/textures/picker_up.png"
+    }};
 
 // small text engine
 Font font;
@@ -57,6 +63,7 @@ void DrawCanvasWithPreview(Pixel track[trackSize.x][trackSize.y])
             case LINE:      DrawLineThroughSelection(previewedTrack);       break;
             case RECTANGLE: DrawRectangleThroughSelection(previewedTrack);  break;
             case REPLACE:   ReplaceColor(previewedTrack);                   break;
+            case BUCKET:    SetPixel(previewedTrack, penColor);             break;
             case SELECT: break;
         }
 
@@ -87,6 +94,7 @@ int main(void)
     // assets
     LoadUiToolTexture(&pen);
     LoadUiToolTexture(&bucket);
+    LoadUiToolTexture(&picker);
 
     // icon
     Image icon; {
@@ -144,7 +152,8 @@ int main(void)
             }
 
 
-            /* draw ui */ {
+            // draw ui
+            if (curTool != NAVIGATE) {
             // NOTE: increase x by `80 + 10` for each tool texture
                 int toolStartX = 40;
                 uiY = GetScreenHeight() - 80 - toolStartX;
@@ -162,29 +171,26 @@ int main(void)
                     DrawTextureEx(bucket.up, (Vector2){toolX, uiY}, 0.0, 5, WHITE);
                 toolX += 80 + toolGap;
 
-                if (curState == COLOR_PICKER)
-                    ; // TODO:
+                if (curTool == PICKER)
+                    DrawTextureEx(picker.down, (Vector2){toolX, uiY}, 0.0, 5, WHITE);
                 else
-                    ; // TODO:
+                    DrawTextureEx(picker.up, (Vector2){toolX, uiY}, 0.0, 5, WHITE);
                 toolX += 80 + toolGap;
                 if (curTool == LINE)
-                    ; // TODO:
+                    DrawTextureEx(bucket.down, (Vector2){toolX, uiY}, 0.0, 5, WHITE);
                 else
-                    ; // TODO:
+                    DrawTextureEx(bucket.up, (Vector2){toolX, uiY}, 0.0, 5, WHITE);
                 toolX += 80 + toolGap;
                 if (curTool == RECTANGLE)
-                    ; // TODO:
+                    DrawTextureEx(bucket.down, (Vector2){toolX, uiY}, 0.0, 5, WHITE);
                 else
-                    ; // TODO:
+                    DrawTextureEx(bucket.up, (Vector2){toolX, uiY}, 0.0, 5, WHITE);
                 toolX += 80 + toolGap;
 
                 if (curTool == REPLACE)
-                    ; // TODO:
+                    DrawTextureEx(bucket.down, (Vector2){toolX, uiY}, 0.0, 5, WHITE);
                 else
-                    ; // TODO:
-                toolX += 80 + toolGap;
-
-                
+                    DrawTextureEx(bucket.up, (Vector2){toolX, uiY}, 0.0, 5, WHITE);
             }
 
             //PrintText("WELCOME TO TINYBALL UI!", (Vector2){324, uiY + 90});

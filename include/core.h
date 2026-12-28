@@ -13,7 +13,7 @@ extern iRectangle canvas;
 extern Vector2 scale;
 
 enum State {DRAWING, COLOR_PICKER, TOOLS_MENU, CHOOSE_FILENAME, MAIN_MENU};
-enum Tool {PEN, LINE, RECTANGLE, BUCKET, PICKER, SELECT, REPLACE};
+enum Tool {PEN, LINE, RECTANGLE, BUCKET, PICKER, SELECT, REPLACE, NAVIGATE};
 enum Key {
     K_FULLSCREEN = 'f',
     K_INC = '+',
@@ -52,6 +52,7 @@ void ClearTrack(Pixel track[trackSize.x][trackSize.y]);
 void SetPixel(Pixel track[trackSize.x][trackSize.y], Pixel color);
 void DrawLineThroughSelection(Pixel track[trackSize.x][trackSize.y]);
 void DrawRectangleThroughSelection(Pixel track[trackSize.x][trackSize.y]);
+void BucketFill(Pixel track[trackSize.x][trackSize.y]);
 void ReplaceColor(Pixel track[trackSize.x][trackSize.y]);
 
 // input
